@@ -22,7 +22,11 @@ BIN =\
 OBJ_LIB =\
 	liblss16_decoder_init.o\
 	liblss16_decode_to_colour_index.o\
-	liblss16_decode_strerror.o
+	liblss16_decode_strerror.o\
+	liblss16_encoder_init.o\
+	liblss16_encode_from_colour_index.o\
+	liblss16_encode_strerror.o\
+	liblss16_optimise.o
 
 OBJ =\
 	$(OBJ_LIB)\

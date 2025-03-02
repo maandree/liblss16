@@ -85,7 +85,7 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 		/* fall through */
 
 	case 4:
-		decoder->width = (uint16_t)*data++;
+		decoder->image.width = (uint16_t)*data++;
 		++*consumed_out;
 		++decoder->internal.init_state;
 		if (!--length)
@@ -93,7 +93,7 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 		/* fall through */
 
 	case 5:
-		decoder->width |= (uint16_t)((uint16_t)*data++ << 8);
+		decoder->image.width |= (uint16_t)((uint16_t)*data++ << 8);
 		++*consumed_out;
 		++decoder->internal.init_state;
 		if (!--length)
@@ -101,7 +101,7 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 		/* fall through */
 
 	case 6:
-		decoder->height = (uint16_t)*data++;
+		decoder->image.height = (uint16_t)*data++;
 		++*consumed_out;
 		++decoder->internal.init_state;
 		if (!--length)
@@ -109,13 +109,13 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 		/* fall through */
 
 	case 7:
-		decoder->height |= (uint16_t)((uint16_t)*data++ << 8);
+		decoder->image.height |= (uint16_t)((uint16_t)*data++ << 8);
 		++*consumed_out;
 		++decoder->internal.init_state;
 
-		decoder->internal.x_rem = decoder->width;
-		decoder->internal.y_rem = decoder->height;
-		if (!decoder->width || !decoder->height || decoder->height >> 15) {
+		decoder->internal.x_rem = decoder->image.width;
+		decoder->internal.y_rem = decoder->image.height;
+		if (!decoder->image.width || !decoder->image.height || decoder->image.height >> 15) {
 			if (error_out)
 				*error_out = LIBLSS16_DECODE_BAD_IMAGE_SIZE;
 			return LIBLSS16_DECODE_ERROR;
@@ -131,13 +131,13 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 			uint8_t value = *data++;
 			++*consumed_out;
 			if (value & 0xC0) {
-				((uint8_t *)decoder->colour_map)[i] = value;
+				((uint8_t *)decoder->image.colour_map)[i] = value;
 				if (error_out)
 					*error_out = LIBLSS16_DECODE_BAD_COLOUR;
 				return LIBLSS16_DECODE_ERROR;
 			} else {
 				value = (uint8_t)(((unsigned)value * 255U + 31U) / 63U);
-				((uint8_t *)decoder->colour_map)[i] = value;
+				((uint8_t *)decoder->image.colour_map)[i] = value;
 			}
 
 			if (!--length)
@@ -184,7 +184,7 @@ liblss16_decode_to_colour_index(struct liblss16_decoder *decoder,
 					}
 					decoder->internal.x_rem -= m;
 					if (!decoder->internal.x_rem) {
-						decoder->internal.x_rem = decoder->width;
+						decoder->internal.x_rem = decoder->image.width;
 						decoder->internal.y_rem--;
 						if (decoder->internal.saved > 1U) {
 							if (error_out)
