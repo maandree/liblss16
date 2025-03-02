@@ -6,7 +6,7 @@
 void
 liblss16_optimise(struct liblss16_header *header, uint8_t *pixels)
 {
-	uint8_t remap[16], unmap[16], ncolours, colour, preferred, dummy = 0;
+	uint8_t remap[16], unmap[16], ncolours = 0, colour, preferred, dummy = 0;
 	unsigned x, y, count, width;
 	size_t p, n;
 	int32_t zero[16], nonzero[16];
