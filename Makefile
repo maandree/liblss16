@@ -17,7 +17,8 @@ LIB_NAME = lss16
 
 
 BIN =\
-	lss16toppm
+	lss16toppm\
+	ppmtolss16
 
 OBJ_LIB =\
 	liblss16_decoder_init.o\
@@ -56,6 +57,9 @@ include mk/$(LINKING).mk
 	$(CC) -fPIC -c -o $@ $< $(CFLAGS) $(CPPFLAGS)
 
 lss16toppm: lss16toppm.o $(BIN_DEP)
+	$(CC) -o $@ $@.o $(LDFLAGS) $(BIN_LDFLAGS)
+
+ppmtolss16: ppmtolss16.o $(BIN_DEP)
 	$(CC) -o $@ $@.o $(LDFLAGS) $(BIN_LDFLAGS)
 
 liblss16.a: $(OBJ_LIB)
