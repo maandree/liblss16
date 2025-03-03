@@ -2,6 +2,10 @@
 #include "liblss16.h"
 #include <string.h>
 
+#if defined(__clang__)
+# pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
+#endif
+
 
 int
 liblss16_encoder_init(struct liblss16_encoder *encoder, const struct liblss16_header *header,

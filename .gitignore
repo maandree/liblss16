@@ -13,3 +13,4 @@
 *.gcno
 *.gcda
 /lss16toppm
+/ppmtolss16

@@ -5,7 +5,7 @@
 const char *
 liblss16_decode_strerror(enum liblss16_decode_error error)
 {
-	switch (error) {
+	switch ((int)error) {
 	case LIBLSS16_DECODE_TRUNCATED_MAGIC:
 		return "Short file: magic number truncated";
 
