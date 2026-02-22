@@ -55,7 +55,7 @@ __attribute__((__noreturn__))
 static void
 not_pnm(void)
 {
-	fprintf(stderr, "%s: <stdin> is no a P1-P6 Portable Anymap file\n", argv0);
+	fprintf(stderr, "%s: <stdin> is not a P1-P6 Portable Anymap file\n", argv0);
 	exit(1);
 }
 

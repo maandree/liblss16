@@ -35,7 +35,7 @@ enum liblss16_decode_state {
 	/**
 	 * A decoding error has occurred
 	 * 
-	 * Processing most be aborted
+	 * Processing must be aborted
 	 */
 	LIBLSS16_DECODE_ERROR
 };
@@ -119,7 +119,7 @@ enum liblss16_encode_state {
 	LIBLSS16_ENCODE_RUNNING,
 
 	/**
-	 * Encodig done
+	 * Encoding done
 	 */
 	LIBLSS16_ENCODE_DONE
 };
