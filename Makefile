@@ -60,7 +60,7 @@ lss16toppm: lss16toppm.o $(BIN_DEP)
 	$(CC) -o $@ $@.o $(LDFLAGS) $(BIN_LDFLAGS)
 
 ppmtolss16: ppmtolss16.o $(BIN_DEP)
-	$(CC) -o $@ $@.o $(LDFLAGS) $(BIN_LDFLAGS)
+	$(CC) -o $@ $@.o $(LDFLAGS) $(BIN_LDFLAGS) $(LDFLAGS_LIBQUANTA)
 
 liblss16.a: $(OBJ_LIB)
 	@rm -f -- $@

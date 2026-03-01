@@ -82,7 +82,7 @@ main(int argc, char *argv[])
 
 		for (off = 0; off < n;) {
 			state = liblss16_decode_to_colour_index(&decoder, &buf[off], n - off, &consumed,
-								pixels, sizeof(pixels) / sizeof(*pixels), &npixels, &error);
+			                                        pixels, sizeof(pixels) / sizeof(*pixels), &npixels, &error);
 			off += consumed;
 			if (state == LIBLSS16_DECODE_ERROR) {
 				goto error;
@@ -123,7 +123,7 @@ main(int argc, char *argv[])
 		writeall(wbuf, pending);
 
 	state = liblss16_decode_to_colour_index(&decoder, NULL, 0, &consumed, pixels,
-						sizeof(pixels) / sizeof(*pixels), &npixels, &error);
+	                                        sizeof(pixels) / sizeof(*pixels), &npixels, &error);
 	if (state == LIBLSS16_DECODE_ERROR) {
 	error:
 		fprintf(stderr, "%s: %s\n", argv0, liblss16_decode_strerror(error));

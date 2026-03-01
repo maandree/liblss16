@@ -9,7 +9,7 @@
 
 int
 liblss16_encoder_init(struct liblss16_encoder *encoder, const struct liblss16_header *header,
-		      int rgb6, enum liblss16_encode_error *error_out)
+                      int rgb6, enum liblss16_encode_error *error_out)
 {
 	int i;
 
