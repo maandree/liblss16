@@ -70,7 +70,7 @@ liblss16.a: $(OBJ_LIB)
 liblss16.$(LIBEXT): $(LOBJ)
 	$(CC) $(LIBFLAGS) -o $@ $(LOBJ) $(LDFLAGS)
 
-install: liblss16.a liblss16.$(LIBEXT)
+install: liblss16.a liblss16.$(LIBEXT) $(BIN)
 	mkdir -p -- "$(DESTDIR)$(PREFIX)/bin"
 	mkdir -p -- "$(DESTDIR)$(PREFIX)/lib"
 	mkdir -p -- "$(DESTDIR)$(PREFIX)/include"
